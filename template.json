@@ -1,0 +1,2741 @@
+{
+  "id": "template-advocacia-0001",
+  "name": "Advocacia 0001 · Toga",
+  "version": "1.0.0",
+  "description": "Site de advogado ou escritório de advocacia: abertura com foto e assinatura, trajetória em capítulos, áreas de atuação com página própria, equipe, unidades, perguntas e contato que abre o WhatsApp com a mensagem pronta. O blog da plataforma aparece como Artigos, em /artigos, com filtro por assunto e busca. Fundo escuro com dourado e títulos em Cormorant Garamond. Sem loja na vitrine: serve aos planos só de site.",
+  "cover": "preview.png",
+  "screenshot": "preview-full.jpg",
+  "modules": [
+    "cloud"
+  ],
+  "groups": [
+    "Topo",
+    "Conteúdo",
+    "Área de atuação",
+    "Artigos",
+    "Contato"
+  ],
+  "theme": {
+    "palettes": [
+      {
+        "id": "toga",
+        "label": "Toga: preto quente e dourado",
+        "primary": "#C6A26A",
+        "accent": "#E2C48F",
+        "onPrimary": "#0D0A08",
+        "bg": "#0D0A08",
+        "soft": "#15110E",
+        "surface": "#1C1713",
+        "line": "#3A312A",
+        "ink": "#EFE6D8",
+        "ink2": "#BCAF9F",
+        "muted": "#A6998A"
+      },
+      {
+        "id": "noite",
+        "label": "Noite: azul-marinho e champanhe",
+        "primary": "#CDB07C",
+        "accent": "#E6CFA4",
+        "onPrimary": "#0A111D",
+        "bg": "#0A111D",
+        "soft": "#101A2A",
+        "surface": "#162236",
+        "line": "#2B3A52",
+        "ink": "#E9EDF3",
+        "ink2": "#B4BECC",
+        "muted": "#97A3B4"
+      },
+      {
+        "id": "jade",
+        "label": "Jade: verde profundo e latão",
+        "primary": "#C9AE6D",
+        "accent": "#E3CD96",
+        "onPrimary": "#0A1512",
+        "bg": "#0A1512",
+        "soft": "#0F1E1A",
+        "surface": "#152823",
+        "line": "#2A4039",
+        "ink": "#E8EEE9",
+        "ink2": "#B3C1BA",
+        "muted": "#95A69E"
+      },
+      {
+        "id": "marfim",
+        "label": "Marfim: fundo claro e bronze",
+        "primary": "#85601F",
+        "accent": "#6A4B14",
+        "onPrimary": "#FFFFFF",
+        "bg": "#F8F4EC",
+        "soft": "#EFE8DB",
+        "surface": "#FFFDF8",
+        "line": "#D8CDBA",
+        "ink": "#1E1813",
+        "ink2": "#4F463C",
+        "muted": "#695E52"
+      }
+    ],
+    "fonts": [
+      {
+        "id": "cormorant",
+        "label": "Cormorant Garamond e Manrope",
+        "display": "'Cormorant Garamond', Georgia, serif",
+        "body": "Manrope, system-ui, sans-serif"
+      },
+      {
+        "id": "playfair",
+        "label": "Playfair Display e Inter",
+        "display": "'Playfair Display', Georgia, serif",
+        "body": "Inter, system-ui, sans-serif"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "type": "header",
+      "label": "Cabeçalho",
+      "group": "Global",
+      "global": true,
+      "description": "A marca (nome e linha de apoio, ou o logotipo), o menu e o botão. No celular, o menu vira gaveta.",
+      "skeleton": [
+        "logo nav button"
+      ],
+      "fields": [
+        {
+          "key": "logoImage",
+          "label": "Logotipo",
+          "type": "image",
+          "optional": true,
+          "help": "Sem imagem: o nome escrito."
+        },
+        {
+          "key": "logo",
+          "label": "Nome",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: o nome da loja."
+        },
+        {
+          "key": "tagline",
+          "label": "Linha de apoio",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: Advocacia e consultoria."
+        },
+        {
+          "key": "favicon",
+          "label": "Ícone da aba do navegador",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "menu",
+          "label": "Menu",
+          "type": "items",
+          "min": 0,
+          "max": 7,
+          "itemTitle": "label",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Texto",
+              "type": "text"
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+            }
+          ],
+          "newItem": {
+            "label": "Nova página",
+            "link": "/"
+          }
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        }
+      ]
+    },
+    {
+      "type": "footer",
+      "label": "Rodapé",
+      "group": "Global",
+      "global": true,
+      "description": "O nome, até 4 colunas (endereços, contato), as redes, os links legais, as preferências de cookies e o WhatsApp flutuante.",
+      "skeleton": [
+        "@dark logo links:3 | links:3 | links:3",
+        "@dark text:1"
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Nome",
+          "type": "text",
+          "optional": true,
+          "help": "Vazio: o nome da loja."
+        },
+        {
+          "key": "tagline",
+          "label": "Linha de apoio",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "columns",
+          "label": "Colunas",
+          "type": "items",
+          "min": 0,
+          "max": 4,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area"
+            }
+          ],
+          "newItem": {
+            "title": "Coluna",
+            "text": "Texto"
+          }
+        },
+        {
+          "key": "social",
+          "label": "Redes sociais",
+          "type": "area",
+          "optional": true,
+          "help": "Uma por linha: Nome | link. Aparecem embaixo da última coluna."
+        },
+        {
+          "key": "copyright",
+          "label": "Nome na linha final",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "legalLinks",
+          "label": "Links legais",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha: Texto | link. Ex.: Política de privacidade | /privacidade"
+        },
+        {
+          "key": "floating",
+          "label": "Botão flutuante do WhatsApp",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "label": "Abertura com foto",
+      "group": "Topo",
+      "description": "A primeira tela da página inicial: a foto à direita, a frase em três linhas, os botões e a assinatura. O menu fica por cima.",
+      "skeleton": [
+        "@image eyebrow title:lg text buttons"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Link do segundo botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "message",
+          "label": "Mensagem do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Já vem escrita quando o botão abre o WhatsApp."
+        },
+        {
+          "key": "signature",
+          "label": "Assinatura (sobre a foto)",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "image",
+          "label": "Foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Para quem usa leitor de tela e para o Google."
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+        }
+      ]
+    },
+    {
+      "type": "pagehead",
+      "label": "Topo de página",
+      "group": "Topo",
+      "description": "O título das páginas internas, com o texto ao lado ou com a foto emoldurada.",
+      "skeleton": [
+        "eyebrow title:lg text buttons | image:tall"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "crumbs",
+          "label": "Caminho (Início / Página)",
+          "type": "select",
+          "options": [
+            {
+              "value": "nao",
+              "label": "Esconder"
+            },
+            {
+              "value": "sim",
+              "label": "Mostrar"
+            }
+          ]
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Link do segundo botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "message",
+          "label": "Mensagem do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Já vem escrita quando o botão abre o WhatsApp."
+        },
+        {
+          "key": "image",
+          "label": "Foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Para quem usa leitor de tela e para o Google."
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+        },
+        {
+          "key": "frame",
+          "label": "Moldura da foto",
+          "type": "select",
+          "options": [
+            {
+              "value": "dir",
+              "label": "À direita"
+            },
+            {
+              "value": "esq",
+              "label": "À esquerda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "label": "Destaques em números",
+      "group": "Conteúdo",
+      "description": "Uma faixa com número ou palavra grande e a legenda.",
+      "skeleton": [
+        "stats:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "items",
+          "label": "Destaques",
+          "type": "items",
+          "min": 1,
+          "max": 5,
+          "itemTitle": "value",
+          "fields": [
+            {
+              "key": "value",
+              "label": "Número ou palavra",
+              "type": "text"
+            },
+            {
+              "key": "label",
+              "label": "Legenda",
+              "type": "text"
+            }
+          ],
+          "newItem": {
+            "value": "01",
+            "label": "Legenda"
+          }
+        }
+      ]
+    },
+    {
+      "type": "about",
+      "label": "Foto e apresentação",
+      "group": "Conteúdo",
+      "description": "A foto emoldurada e, ao lado, o texto com a lista de formação.",
+      "skeleton": [
+        "image:tall | eyebrow title text items:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Formação",
+          "type": "items",
+          "min": 0,
+          "max": 8,
+          "itemTitle": "text",
+          "fields": [
+            {
+              "key": "label",
+              "label": "Rótulo",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Descrição",
+              "type": "text"
+            }
+          ],
+          "newItem": {
+            "label": "Formação",
+            "text": "Descrição"
+          }
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Link do segundo botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "message",
+          "label": "Mensagem do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Já vem escrita quando o botão abre o WhatsApp."
+        },
+        {
+          "key": "image",
+          "label": "Foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Para quem usa leitor de tela e para o Google."
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fundo",
+              "label": "O do site"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "areas",
+      "label": "Áreas de atuação",
+      "group": "Conteúdo",
+      "description": "Cartões numerados, cada um com o link da página da área.",
+      "skeleton": [
+        "eyebrow title | text",
+        "cards:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Áreas",
+          "type": "items",
+          "min": 1,
+          "max": 10,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Área",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "O que atende",
+              "type": "area",
+              "optional": true
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+            }
+          ],
+          "newItem": {
+            "title": "Nova área",
+            "text": "O que atende",
+            "link": "/contato"
+          }
+        },
+        {
+          "key": "more",
+          "label": "Texto do link dos cartões",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "split",
+      "label": "Texto e foto de ponta a ponta",
+      "group": "Conteúdo",
+      "description": "O texto com uma lista de um lado e a foto grande do outro.",
+      "skeleton": [
+        "eyebrow title text items:3 | image:tall"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Lista",
+          "type": "items",
+          "min": 0,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "title": "Título",
+            "text": "Texto"
+          }
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Link do segundo botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "message",
+          "label": "Mensagem do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Já vem escrita quando o botão abre o WhatsApp."
+        },
+        {
+          "key": "image",
+          "label": "Foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Para quem usa leitor de tela e para o Google."
+        },
+        {
+          "key": "focus",
+          "label": "Enquadramento da foto",
+          "type": "text",
+          "optional": true,
+          "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "label": "Etapas ou marcos",
+      "group": "Conteúdo",
+      "description": "Colunas com a marca (I, II ou um ano), o título e o texto. Serve para o método e para a linha do tempo.",
+      "skeleton": [
+        "eyebrow title",
+        "steps:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Etapas",
+          "type": "items",
+          "min": 1,
+          "max": 8,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "mark",
+              "label": "Marca",
+              "type": "text",
+              "help": "Ex.: I, II ou um ano."
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "mark": "V",
+            "title": "Etapa",
+            "text": "Texto"
+          }
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            },
+            {
+              "value": "fundo",
+              "label": "O do site"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Cartões",
+      "group": "Conteúdo",
+      "description": "Valores (título e texto) ou sinais de alerta (marca e título).",
+      "skeleton": [
+        "eyebrow title",
+        "cards:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Cartões",
+          "type": "items",
+          "min": 1,
+          "max": 12,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "mark",
+              "label": "Marca",
+              "type": "text",
+              "optional": true,
+              "help": "Ex.: I, II. Vazio: sem marca."
+            },
+            {
+              "key": "title",
+              "label": "Título",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Texto",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "mark": "",
+            "title": "Cartão",
+            "text": "Texto"
+          }
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fundo",
+              "label": "O do site"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "chapter",
+      "label": "Capítulo da história",
+      "group": "Conteúdo",
+      "description": "O número grande de um lado e o texto do outro.",
+      "skeleton": [
+        "title:lg | title text:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "number",
+          "label": "Número",
+          "type": "text"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "note",
+          "label": "Observação (itálico, pequena)",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fundo",
+              "label": "O do site"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "label": "Fotos com legenda",
+      "group": "Conteúdo",
+      "description": "O título centralizado e as fotos com nome e legenda. Com três, a do meio é mais alta.",
+      "skeleton": [
+        "@center eyebrow title text",
+        "gallery:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "note",
+          "label": "Observação (itálico, pequena)",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Fotos",
+          "type": "items",
+          "min": 1,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Nome",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Legenda",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "image",
+              "label": "Foto",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "imageAlt",
+              "label": "Descrição da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Para quem usa leitor de tela e para o Google."
+            },
+            {
+              "key": "focus",
+              "label": "Enquadramento da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+            }
+          ],
+          "newItem": {
+            "title": "Nome",
+            "text": "Legenda",
+            "image": "",
+            "imageAlt": "",
+            "focus": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "label": "Frase em destaque",
+      "group": "Conteúdo",
+      "description": "Uma frase grande com o autor.",
+      "skeleton": [
+        "@center quote"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "text",
+          "label": "Frase",
+          "type": "area"
+        },
+        {
+          "key": "author",
+          "label": "Autor",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "type": "team",
+      "label": "Equipe",
+      "group": "Conteúdo",
+      "description": "O cartão grande do sócio e os retratos da equipe.",
+      "skeleton": [
+        "eyebrow title | text",
+        "image | title text button",
+        "gallery:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "leadName",
+          "label": "Sócio: nome",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "leadRole",
+          "label": "Sócio: cargo",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "leadText",
+          "label": "Sócio: apresentação",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "leadButton",
+          "label": "Sócio: botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "leadLink",
+          "label": "Sócio: link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "leadImage",
+          "label": "Sócio: foto",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "leadFocus",
+          "label": "Sócio: enquadramento da foto",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Equipe",
+          "type": "items",
+          "min": 0,
+          "max": 16,
+          "itemTitle": "name",
+          "fields": [
+            {
+              "key": "name",
+              "label": "Nome",
+              "type": "text"
+            },
+            {
+              "key": "role",
+              "label": "Cargo e OAB",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Áreas em que atua",
+              "type": "text",
+              "optional": true
+            },
+            {
+              "key": "image",
+              "label": "Foto",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "focus",
+              "label": "Enquadramento da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+            }
+          ],
+          "newItem": {
+            "name": "Nome",
+            "role": "Advogado(a) · OAB/UF 000.000",
+            "text": "",
+            "image": "",
+            "focus": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "units",
+      "label": "Unidades",
+      "group": "Contato",
+      "description": "Cada endereço com a imagem e o link do mapa.",
+      "skeleton": [
+        "eyebrow title",
+        "cards:2"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Unidades",
+          "type": "items",
+          "min": 1,
+          "max": 6,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Unidade",
+              "type": "text"
+            },
+            {
+              "key": "address",
+              "label": "Rua, número e sala",
+              "type": "text"
+            },
+            {
+              "key": "city",
+              "label": "Bairro, cidade e CEP",
+              "type": "text"
+            },
+            {
+              "key": "link",
+              "label": "Link do mapa",
+              "type": "text",
+              "optional": true,
+              "help": "Vazio: abre o endereço no Google Maps."
+            },
+            {
+              "key": "image",
+              "label": "Imagem",
+              "type": "image",
+              "optional": true
+            },
+            {
+              "key": "focus",
+              "label": "Enquadramento da foto",
+              "type": "text",
+              "optional": true,
+              "help": "Que parte da foto fica visível: horizontal e vertical. Ex.: 50% 20% (centro, mais para cima)."
+            }
+          ],
+          "newItem": {
+            "title": "Unidade",
+            "address": "Rua, número",
+            "city": "Bairro, cidade/UF",
+            "link": "",
+            "image": "",
+            "focus": ""
+          }
+        },
+        {
+          "key": "more",
+          "label": "Texto do link do mapa",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "label": "Formulário e canais",
+      "group": "Contato",
+      "description": "O formulário não guarda nada: abre o WhatsApp (ou o e-mail) do escritório com a mensagem pronta. Ao lado, os canais.",
+      "skeleton": [
+        "title form | items:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "formTitle",
+          "label": "Título do formulário",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "formTopics",
+          "label": "Áreas de interesse",
+          "type": "area",
+          "optional": true,
+          "help": "Uma por linha. Vazio: sem esse campo."
+        },
+        {
+          "key": "formIntro",
+          "label": "Começo da mensagem",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "formButton",
+          "label": "Botão de enviar",
+          "type": "text"
+        },
+        {
+          "key": "formNote",
+          "label": "Aviso sobre os dados",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Canais",
+          "type": "items",
+          "min": 0,
+          "max": 8,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Canal",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Valor",
+              "type": "text"
+            },
+            {
+              "key": "link",
+              "label": "Link",
+              "type": "text",
+              "optional": true,
+              "help": "mailto:..., tel:..., https://... ou \"whatsapp\". Vazio: só texto."
+            }
+          ],
+          "newItem": {
+            "title": "Canal",
+            "text": "Valor",
+            "link": ""
+          }
+        }
+      ]
+    },
+    {
+      "type": "services",
+      "label": "Lista de serviços da área",
+      "group": "Área de atuação",
+      "description": "O título ao lado e os serviços numerados.",
+      "skeleton": [
+        "eyebrow title text | items:5"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Serviços",
+          "type": "items",
+          "min": 1,
+          "max": 16,
+          "itemTitle": "title",
+          "fields": [
+            {
+              "key": "title",
+              "label": "Serviço",
+              "type": "text"
+            },
+            {
+              "key": "text",
+              "label": "Descrição",
+              "type": "area",
+              "optional": true
+            }
+          ],
+          "newItem": {
+            "title": "Serviço",
+            "text": "Descrição"
+          }
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "label": "Perguntas frequentes",
+      "group": "Área de atuação",
+      "description": "Perguntas que abrem e fecham.",
+      "skeleton": [
+        "eyebrow title | faq:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "items",
+          "label": "Perguntas",
+          "type": "items",
+          "min": 1,
+          "max": 20,
+          "itemTitle": "q",
+          "fields": [
+            {
+              "key": "q",
+              "label": "Pergunta",
+              "type": "text"
+            },
+            {
+              "key": "a",
+              "label": "Resposta",
+              "type": "area"
+            }
+          ],
+          "newItem": {
+            "q": "Pergunta?",
+            "a": "Resposta."
+          }
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            },
+            {
+              "value": "fundo",
+              "label": "O do site"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "otherareas",
+      "label": "Outras áreas",
+      "group": "Área de atuação",
+      "description": "Uma linha com os links das outras áreas; a página aberta não aparece.",
+      "skeleton": [
+        "eyebrow | links:4"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "text"
+        },
+        {
+          "key": "links",
+          "label": "Links",
+          "type": "area",
+          "help": "Um por linha: Área | link."
+        }
+      ]
+    },
+    {
+      "type": "articles",
+      "label": "Artigos (lista completa)",
+      "group": "Artigos",
+      "description": "Os posts de Gestor de mídias › Blog: filtro por assunto, busca, o mais recente em destaque e os demais com páginas.",
+      "skeleton": [
+        "chips:5 | search",
+        "image:wide | title text button",
+        "cards:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "topics",
+          "label": "Assuntos do filtro",
+          "type": "area",
+          "optional": true,
+          "help": "Um por linha. Para o artigo entrar no assunto, use o mesmo nome nas etiquetas do post."
+        },
+        {
+          "key": "featured",
+          "label": "Destaque para o mais recente",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Título da lista",
+          "type": "text"
+        },
+        {
+          "key": "perPage",
+          "label": "Artigos por página",
+          "type": "select",
+          "options": [
+            {
+              "value": "6",
+              "label": "6"
+            },
+            {
+              "value": "9",
+              "label": "9"
+            },
+            {
+              "value": "12",
+              "label": "12"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "related",
+      "label": "Últimos artigos",
+      "group": "Artigos",
+      "description": "Até três artigos, de um assunto ou de todos. Sem artigo publicado, a seção não aparece no site.",
+      "skeleton": [
+        "eyebrow title | button",
+        "cards:3"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "topic",
+          "label": "Assunto",
+          "type": "text",
+          "optional": true,
+          "help": "A etiqueta dos posts. Vazio: os mais recentes de todos."
+        },
+        {
+          "key": "button",
+          "label": "Botão que leva a /artigos",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fundo",
+              "label": "O do site"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "label": "Canal de vídeos",
+      "group": "Artigos",
+      "description": "O cartão que leva ao canal no YouTube (ou a outra rede).",
+      "skeleton": [
+        "eyebrow title text button | image:wide"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text"
+        },
+        {
+          "key": "link",
+          "label": "Link do canal",
+          "type": "text",
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "image",
+          "label": "Imagem",
+          "type": "image",
+          "optional": true
+        },
+        {
+          "key": "imageAlt",
+          "label": "Descrição da imagem",
+          "type": "text",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "label": "Chamada final",
+      "group": "Contato",
+      "description": "O convite para falar com o escritório: grande e centralizado ou uma faixa.",
+      "skeleton": [
+        "@center title:lg text buttons"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "style",
+          "label": "Formato",
+          "type": "select",
+          "options": [
+            {
+              "value": "grande",
+              "label": "Grande, no centro"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa com o botão ao lado"
+            }
+          ]
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area",
+          "optional": true
+        },
+        {
+          "key": "button",
+          "label": "Botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link",
+          "label": "Link do botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "button2",
+          "label": "Segundo botão",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "link2",
+          "label": "Link do segundo botão",
+          "type": "text",
+          "optional": true,
+          "help": "Ex.: /contato, /sobre#equipe ou um endereço completo (https://...). Vazio: abre o WhatsApp do escritório."
+        },
+        {
+          "key": "message",
+          "label": "Mensagem do WhatsApp",
+          "type": "text",
+          "optional": true,
+          "help": "Já vem escrita quando o botão abre o WhatsApp."
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fundo",
+              "label": "O do site"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "label": "Texto corrido",
+      "group": "Conteúdo",
+      "description": "Uma página simples: título e parágrafos.",
+      "skeleton": [
+        "title text:8"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "optional": true,
+          "help": "Entre *asteriscos* sai em itálico, na cor de destaque. Cada linha do campo é uma linha do título."
+        },
+        {
+          "key": "text",
+          "label": "Texto",
+          "type": "area"
+        },
+        {
+          "key": "tone",
+          "label": "Fundo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fundo",
+              "label": "O do site"
+            },
+            {
+              "value": "faixa",
+              "label": "Faixa (um pouco diferente)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "document",
+      "label": "Documento (contrato)",
+      "group": "Conteúdo",
+      "description": "O texto em vigor de um contrato do escritório: política de privacidade, termos de uso. Edite em Contratos; a versão nova aparece no site sozinha.",
+      "skeleton": [
+        "eyebrow title text:8"
+      ],
+      "fields": [
+        {
+          "key": "anchor",
+          "label": "Âncora",
+          "type": "text",
+          "optional": true,
+          "help": "Um nome sem espaços (ex.: areas) para links como /#areas."
+        },
+        {
+          "key": "contract",
+          "label": "Contrato",
+          "type": "contract",
+          "help": "Os contratos com versão publicada. Escolher um publica o texto dele no site (sem login)."
+        },
+        {
+          "key": "eyebrow",
+          "label": "Chamada pequena",
+          "type": "text",
+          "optional": true
+        },
+        {
+          "key": "title",
+          "label": "Título",
+          "type": "area",
+          "optional": true,
+          "help": "Vazio: só o texto do contrato."
+        },
+        {
+          "key": "version",
+          "label": "Versão no pé",
+          "type": "select",
+          "options": [
+            {
+              "value": "sim",
+              "label": "Mostrar a versão e a data"
+            },
+            {
+              "value": "nao",
+              "label": "Esconder"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sectionDefaults": {
+    "header": {
+      "logoImage": "",
+      "logo": "",
+      "tagline": "Advocacia e consultoria",
+      "favicon": "",
+      "menu": [
+        {
+          "label": "Início",
+          "link": "/"
+        },
+        {
+          "label": "Sobre",
+          "link": "/sobre"
+        },
+        {
+          "label": "Atuação",
+          "link": "/atuacao"
+        },
+        {
+          "label": "Artigos",
+          "link": "/artigos"
+        },
+        {
+          "label": "Contato",
+          "link": "/contato"
+        }
+      ],
+      "button": "Agendar consulta",
+      "link": "/contato"
+    },
+    "footer": {
+      "name": "",
+      "tagline": "Advocacia e consultoria",
+      "columns": [
+        {
+          "title": "Endereço",
+          "text": "{endereco}"
+        },
+        {
+          "title": "Atendimento",
+          "text": "Segunda a sexta, das 9h às 18h"
+        },
+        {
+          "title": "Contato",
+          "text": "{telefone}\n{email}"
+        }
+      ],
+      "social": "",
+      "copyright": "",
+      "legalLinks": "",
+      "floating": "sim"
+    },
+    "hero": {
+      "anchor": "",
+      "eyebrow": "Advocacia e consultoria jurídica",
+      "title": "Direito\n*com clareza*\ne estratégia.",
+      "text": "Orientação jurídica próxima, com transparência em cada etapa do seu caso.",
+      "button": "Agendar consulta",
+      "link": "/contato",
+      "button2": "Conheça o escritório",
+      "link2": "/sobre",
+      "message": "",
+      "signature": "",
+      "image": "/_template/img/advogado.webp",
+      "imageAlt": "Advogado em pé no escritório",
+      "focus": "50% 20%"
+    },
+    "pagehead": {
+      "anchor": "",
+      "crumbs": "nao",
+      "eyebrow": "",
+      "title": "O escritório",
+      "text": "",
+      "button": "",
+      "link": "",
+      "button2": "",
+      "link2": "",
+      "message": "",
+      "image": "",
+      "imageAlt": "",
+      "focus": "",
+      "frame": "dir"
+    },
+    "stats": {
+      "anchor": "",
+      "items": [
+        {
+          "value": "05",
+          "label": "Áreas de atuação"
+        },
+        {
+          "value": "02",
+          "label": "Unidades"
+        },
+        {
+          "value": "Online",
+          "label": "Atendimento à distância"
+        },
+        {
+          "value": "Sigilo",
+          "label": "Em cada conversa"
+        }
+      ]
+    },
+    "about": {
+      "anchor": "",
+      "eyebrow": "Sobre",
+      "title": "Por trás de cada caso,\n*uma estratégia.*",
+      "text": "Ouvimos a sua história, estudamos os documentos e explicamos os caminhos possíveis antes de qualquer decisão.",
+      "items": [
+        {
+          "label": "Escuta",
+          "text": "Atendimento direto com quem cuida do caso"
+        },
+        {
+          "label": "Método",
+          "text": "Análise de documentos, riscos e prazos"
+        },
+        {
+          "label": "Clareza",
+          "text": "Linguagem simples, do início ao fim"
+        }
+      ],
+      "button": "",
+      "link": "",
+      "button2": "",
+      "link2": "",
+      "message": "",
+      "image": "/_template/img/estrategista.webp",
+      "imageAlt": "Homem pensativo à mesa de trabalho",
+      "focus": "42% 55%",
+      "tone": "fundo"
+    },
+    "areas": {
+      "anchor": "areas",
+      "eyebrow": "Áreas de atuação",
+      "title": "Soluções jurídicas\n*sob medida.*",
+      "text": "Cada caso recebe uma estratégia própria, sem fórmulas prontas.",
+      "items": [
+        {
+          "title": "Civil",
+          "text": "Contratos, família, inventário e responsabilidade civil.",
+          "link": "/contato"
+        },
+        {
+          "title": "Previdenciário",
+          "text": "Aposentadorias, benefícios por incapacidade e revisões.",
+          "link": "/atuacao/previdenciario"
+        },
+        {
+          "title": "Trabalhista",
+          "text": "Verbas, jornada, férias e rescisões.",
+          "link": "/contato"
+        },
+        {
+          "title": "Consumidor",
+          "text": "Cobranças indevidas, produtos com defeito e planos de saúde.",
+          "link": "/contato"
+        },
+        {
+          "title": "Empresarial",
+          "text": "Contratos, sociedades e prevenção de conflitos.",
+          "link": "/contato"
+        }
+      ],
+      "more": "Saiba mais"
+    },
+    "split": {
+      "anchor": "",
+      "eyebrow": "Além do escritório",
+      "title": "Conhecimento\n*que se compartilha.*",
+      "text": "Aulas, palestras e conteúdo para quem quer entender melhor os próprios direitos.",
+      "items": [
+        {
+          "title": "Palestras",
+          "text": "Para empresas e associações"
+        },
+        {
+          "title": "Artigos",
+          "text": "Textos curtos sobre dúvidas comuns"
+        }
+      ],
+      "button": "",
+      "link": "",
+      "button2": "",
+      "link2": "",
+      "message": "",
+      "image": "/_template/img/palestra.webp",
+      "imageAlt": "Palestrante falando a uma plateia",
+      "focus": "40% 50%"
+    },
+    "steps": {
+      "anchor": "",
+      "eyebrow": "Como trabalhamos",
+      "title": "Clareza em\n*cada etapa.*",
+      "text": "",
+      "items": [
+        {
+          "mark": "I",
+          "title": "Primeira consulta",
+          "text": "Escuta atenta para entender o caso, os objetivos e a urgência."
+        },
+        {
+          "mark": "II",
+          "title": "Análise detalhada",
+          "text": "Estudo de documentos, riscos e caminhos possíveis."
+        },
+        {
+          "mark": "III",
+          "title": "Ação jurídica",
+          "text": "Execução da estratégia com acompanhamento próximo."
+        },
+        {
+          "mark": "IV",
+          "title": "Conclusão",
+          "text": "Encerramento do caso com prestação de contas."
+        }
+      ],
+      "tone": "faixa"
+    },
+    "cards": {
+      "anchor": "",
+      "eyebrow": "O que nos move",
+      "title": "Valores que orientam\n*cada decisão.*",
+      "text": "",
+      "items": [
+        {
+          "mark": "",
+          "title": "Ética",
+          "text": "Compromisso com o Código de Ética da OAB."
+        },
+        {
+          "mark": "",
+          "title": "Transparência",
+          "text": "Clareza em cada etapa do caso."
+        },
+        {
+          "mark": "",
+          "title": "Sigilo",
+          "text": "Cuidado com tudo o que você nos conta."
+        },
+        {
+          "mark": "",
+          "title": "Proximidade",
+          "text": "Contato direto com quem cuida do caso."
+        }
+      ],
+      "tone": "fundo"
+    },
+    "chapter": {
+      "anchor": "",
+      "number": "01",
+      "eyebrow": "Capítulo um · Origem",
+      "title": "Onde tudo\n*começou.*",
+      "text": "Conte aqui como o escritório nasceu e o que levou você ao Direito.",
+      "note": "",
+      "tone": "fundo"
+    },
+    "gallery": {
+      "anchor": "",
+      "eyebrow": "Bastidores",
+      "title": "As pessoas\n*por trás do trabalho.*",
+      "text": "",
+      "note": "",
+      "items": [
+        {
+          "title": "Escritório",
+          "text": "O dia a dia",
+          "image": "/_template/img/estrategista.webp",
+          "imageAlt": "",
+          "focus": ""
+        },
+        {
+          "title": "Atendimento",
+          "text": "Conversa franca",
+          "image": "/_template/img/atendimento.webp",
+          "imageAlt": "",
+          "focus": "78% 40%"
+        },
+        {
+          "title": "Ensino",
+          "text": "Aulas e palestras",
+          "image": "/_template/img/palestra.webp",
+          "imageAlt": "",
+          "focus": "40% 50%"
+        }
+      ]
+    },
+    "quote": {
+      "anchor": "",
+      "text": "Explicar bem é a primeira forma de defender alguém.",
+      "author": "— O escritório"
+    },
+    "team": {
+      "anchor": "equipe",
+      "eyebrow": "Equipe",
+      "title": "Quem cuida\n*do seu caso.*",
+      "text": "Atendimento próximo, do primeiro contato à conclusão.",
+      "leadName": "Nome do sócio",
+      "leadRole": "Sócio fundador · OAB/UF 000.000",
+      "leadText": "Apresente aqui a formação e a experiência de quem lidera o escritório.",
+      "leadButton": "",
+      "leadLink": "",
+      "leadImage": "/_template/img/socio.webp",
+      "leadFocus": "",
+      "items": [
+        {
+          "name": "Nome",
+          "role": "Advogado(a) · OAB/UF 000.000",
+          "text": "Áreas em que atua",
+          "image": "/_template/img/equipe-1.webp",
+          "focus": "50% 25%"
+        },
+        {
+          "name": "Nome",
+          "role": "Advogado(a) · OAB/UF 000.000",
+          "text": "Áreas em que atua",
+          "image": "/_template/img/equipe-2.webp",
+          "focus": "50% 25%"
+        },
+        {
+          "name": "Nome",
+          "role": "Advogado(a) · OAB/UF 000.000",
+          "text": "Áreas em que atua",
+          "image": "/_template/img/equipe-3.webp",
+          "focus": "50% 25%"
+        },
+        {
+          "name": "Nome",
+          "role": "Advogado(a) · OAB/UF 000.000",
+          "text": "Áreas em que atua",
+          "image": "/_template/img/equipe-4.webp",
+          "focus": "50% 25%"
+        }
+      ]
+    },
+    "units": {
+      "anchor": "unidades",
+      "eyebrow": "Unidades",
+      "title": "Onde estamos",
+      "text": "",
+      "items": [
+        {
+          "title": "Centro",
+          "address": "Rua Exemplo, 100, sala 1",
+          "city": "Centro, Cidade/UF",
+          "link": "",
+          "image": "/_template/img/mapa.webp",
+          "focus": ""
+        }
+      ],
+      "more": "Como chegar"
+    },
+    "contact": {
+      "anchor": "",
+      "formTitle": "Agende sua\n*consulta.*",
+      "formTopics": "Civil\nPrevidenciário\nTrabalhista\nConsumidor\nEmpresarial",
+      "formIntro": "Olá! Vim pelo site e gostaria de agendar uma consulta.",
+      "formButton": "Enviar mensagem",
+      "formNote": "A mensagem abre no seu WhatsApp. Seus dados são tratados com sigilo, conforme a LGPD.",
+      "items": [
+        {
+          "title": "WhatsApp",
+          "text": "{whatsapp}",
+          "link": "whatsapp"
+        },
+        {
+          "title": "E-mail",
+          "text": "{email}",
+          "link": ""
+        },
+        {
+          "title": "Horário",
+          "text": "Segunda a sexta, das 9h às 18h",
+          "link": ""
+        }
+      ]
+    },
+    "services": {
+      "anchor": "servicos",
+      "eyebrow": "Como podemos ajudar",
+      "title": "O que\n*atendemos.*",
+      "text": "Todo atendimento começa pela análise completa dos seus documentos.",
+      "items": [
+        {
+          "title": "Benefício assistencial",
+          "text": "Para idosos e pessoas com deficiência em situação de baixa renda."
+        },
+        {
+          "title": "Benefício por incapacidade",
+          "text": "Para quem está impedido de trabalhar por doença ou acidente."
+        },
+        {
+          "title": "Aposentadorias",
+          "text": "Planejamento e pedido com análise das regras do seu caso."
+        }
+      ]
+    },
+    "faq": {
+      "anchor": "duvidas",
+      "eyebrow": "Dúvidas",
+      "title": "Perguntas\n*frequentes.*",
+      "text": "",
+      "items": [
+        {
+          "q": "O atendimento pode ser online?",
+          "a": "Sim. A consulta e o acompanhamento podem ser feitos à distância."
+        },
+        {
+          "q": "O que levar na primeira consulta?",
+          "a": "Documento com foto e tudo o que tiver relação com o caso: contratos, mensagens, comprovantes."
+        }
+      ],
+      "tone": "faixa"
+    },
+    "otherareas": {
+      "anchor": "",
+      "title": "Outras áreas de atuação",
+      "links": "Civil | /contato\nPrevidenciário | /atuacao/previdenciario\nTrabalhista | /contato\nConsumidor | /contato\nEmpresarial | /contato"
+    },
+    "articles": {
+      "anchor": "",
+      "topics": "Civil\nPrevidenciário\nTrabalhista\nConsumidor\nEmpresarial",
+      "featured": "sim",
+      "title": "Mais recentes",
+      "perPage": "6"
+    },
+    "related": {
+      "anchor": "",
+      "eyebrow": "Artigos",
+      "title": "Direito explicado\n*com clareza.*",
+      "topic": "",
+      "button": "Ver todos os artigos",
+      "tone": "fundo"
+    },
+    "video": {
+      "anchor": "",
+      "eyebrow": "Canal no YouTube",
+      "title": "Prefere\n*assistir?*",
+      "text": "Vídeos curtos com respostas diretas para as dúvidas jurídicas mais comuns.",
+      "button": "Assistir no YouTube",
+      "link": "https://www.youtube.com/",
+      "image": "/_template/img/video.webp",
+      "imageAlt": "Gravação de vídeo em estúdio"
+    },
+    "cta": {
+      "anchor": "",
+      "style": "grande",
+      "eyebrow": "Agende sua consulta",
+      "title": "Vamos falar\n*do seu caso?*",
+      "text": "Atendimento de segunda a sexta, das 9h às 18h, presencial ou online.",
+      "button": "Falar no WhatsApp",
+      "link": "",
+      "button2": "Enviar mensagem",
+      "link2": "/contato",
+      "message": "Olá! Vim pelo site e gostaria de agendar uma consulta.",
+      "tone": "fundo"
+    },
+    "text": {
+      "anchor": "",
+      "eyebrow": "",
+      "title": "Título",
+      "text": "Texto",
+      "tone": "fundo"
+    },
+    "document": {
+      "anchor": "",
+      "contract": "",
+      "eyebrow": "",
+      "title": "",
+      "version": "sim"
+    }
+  },
+  "defaults": {
+    "theme": {
+      "palette": "toga",
+      "fonts": "cormorant"
+    },
+    "pages": [
+      {
+        "title": "Início",
+        "slug": "/",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          "hero",
+          "stats",
+          "about",
+          "areas",
+          "split",
+          "steps",
+          "related",
+          "cta"
+        ]
+      },
+      {
+        "title": "Sobre",
+        "slug": "/sobre",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "eyebrow": "Sobre",
+              "title": "Quem defende\n*você.*",
+              "text": "A história, os valores e as pessoas do escritório.",
+              "image": "/_template/img/estrategista.webp",
+              "imageAlt": "Homem pensativo à mesa de trabalho",
+              "focus": "42% 55%"
+            }
+          },
+          "chapter",
+          "quote",
+          "cards",
+          "team",
+          {
+            "type": "cta",
+            "props": {
+              "style": "faixa",
+              "eyebrow": "",
+              "title": "Vamos conversar\n*sobre o seu caso?*",
+              "text": "",
+              "button": "Agendar consulta",
+              "link": "/contato",
+              "button2": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": "Atuação",
+        "slug": "/atuacao",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "eyebrow": "Atuação",
+              "title": "Áreas\n*de atuação.*",
+              "text": "Escolha a área para ver o que atendemos."
+            }
+          },
+          {
+            "type": "areas",
+            "props": {
+              "eyebrow": "",
+              "title": "Onde podemos\n*ajudar.*"
+            }
+          },
+          "steps",
+          {
+            "type": "cta",
+            "props": {
+              "style": "faixa",
+              "eyebrow": "",
+              "title": "Vamos conversar\n*sobre o seu caso?*",
+              "text": "",
+              "button": "Agendar consulta",
+              "link": "/contato",
+              "button2": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": "Previdenciário",
+        "slug": "/atuacao/previdenciario",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "crumbs": "sim",
+              "eyebrow": "Área de atuação",
+              "title": "Direito\n*Previdenciário.*",
+              "text": "Análise do seu histórico, pedido no INSS e, se preciso, defesa na Justiça.",
+              "button": "Analisar meu caso",
+              "link": "/contato",
+              "button2": "Falar no WhatsApp",
+              "link2": "",
+              "image": "/_template/img/atendimento.webp",
+              "imageAlt": "Advogado atendendo clientes no escritório",
+              "focus": "78% 40%"
+            }
+          },
+          "services",
+          {
+            "type": "cards",
+            "props": {
+              "eyebrow": "Sinais de alerta",
+              "title": "Quando procurar\n*um advogado.*",
+              "items": [
+                {
+                  "mark": "I",
+                  "title": "Benefício negado ou cortado",
+                  "text": ""
+                },
+                {
+                  "mark": "II",
+                  "title": "Perícia que não reconheceu a condição",
+                  "text": ""
+                },
+                {
+                  "mark": "III",
+                  "title": "Dúvida sobre a regra de aposentadoria",
+                  "text": ""
+                },
+                {
+                  "mark": "IV",
+                  "title": "Valor abaixo do esperado",
+                  "text": ""
+                }
+              ]
+            }
+          },
+          "faq",
+          {
+            "type": "related",
+            "props": {
+              "eyebrow": "Leia também",
+              "title": "Artigos sobre\n*Previdenciário.*",
+              "topic": "Previdenciário"
+            }
+          },
+          "otherareas",
+          {
+            "type": "cta",
+            "props": {
+              "style": "faixa",
+              "eyebrow": "",
+              "title": "Vamos conversar\n*sobre o seu caso?*",
+              "text": "",
+              "button": "Agendar consulta",
+              "link": "/contato",
+              "button2": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": "Artigos",
+        "slug": "/artigos",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "eyebrow": "Artigos",
+              "title": "Direito explicado\n*com clareza.*",
+              "text": "Conteúdos para você entender os seus direitos antes de tomar qualquer decisão."
+            }
+          },
+          "articles",
+          {
+            "type": "cta",
+            "props": {
+              "style": "faixa",
+              "eyebrow": "",
+              "title": "Vamos conversar\n*sobre o seu caso?*",
+              "text": "",
+              "button": "Agendar consulta",
+              "link": "/contato",
+              "button2": ""
+            }
+          }
+        ]
+      },
+      {
+        "title": "Contato",
+        "slug": "/contato",
+        "menu": false,
+        "seoTitle": "",
+        "seoDescription": "",
+        "sections": [
+          {
+            "type": "pagehead",
+            "props": {
+              "eyebrow": "Contato",
+              "title": "Vamos\n*conversar.*",
+              "text": "Conte o seu caso. Você recebe retorno sobre os próximos passos."
+            }
+          },
+          "contact",
+          "units"
+        ]
+      }
+    ]
+  },
+  "variableKeys": [
+    "empresa",
+    "whatsapp",
+    "telefone",
+    "email",
+    "endereco",
+    "instagram"
+  ],
+  "variables": "Os textos aceitam {empresa}, {whatsapp}, {telefone}, {email}, {endereco} e {instagram}: o site mostra os contatos de Loja › Dados da loja › Contatos do site. Nos títulos, o que estiver entre *asteriscos* sai em itálico, na cor de destaque. Nos campos de lista (redes, links), um item por linha: \"Texto | link\". Os artigos são os posts de Gestor de mídias › Blog: a etiqueta do post é o assunto do filtro. O formulário não guarda nada: abre o WhatsApp (ou o e-mail) com a mensagem pronta e conta como lead no Analytics."
+}
