@@ -1,14 +1,14 @@
 <script setup lang="ts">
 /**
- * Formulário de contato: registra o lead no painel do escritório (guardado cifrado) e abre o
- * WhatsApp dele com a mensagem já escrita. Conta como lead no Analytics/Meta (generate_lead).
+ * Formulário de contato: registra o lead no painel do escritório (guardado cifrado); o
+ * WhatsApp dele, com a mensagem já escrita, é um botão opcional depois do envio. Conta como lead no Analytics/Meta (generate_lead).
  */
 const props = defineProps<{ p: Record<string, any> }>()
 const { editing } = useRhSite()
 const company = useRhCompany()
 const form = reactive({ name: '', phone: '', email: '', topic: '', message: '', website: '' })
 const topics = computed(() => templateList(props.p.formTopics))
-const { send, state, status } = useRhLead()
+const { send, state, status, continueUrl } = useRhLead()
 
 function submit() {
   if (editing.value) return
@@ -38,7 +38,7 @@ function submit() {
     <input v-model="form.website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="a-form__end">
       <button type="submit" class="a-btn a-btn--gold" :disabled="state === 'sending'"><RhText path="formButton" :value="p.formButton" ph="Enviar mensagem" /> <span aria-hidden="true">→</span></button>
-      <p v-if="state" class="a-small" role="status">{{ status }}</p>
+      <p v-if="state" class="a-small" role="status">{{ status }} <a v-if="continueUrl" :href="continueUrl" target="_blank" rel="noopener" data-rh-lead="off">Continuar no WhatsApp</a></p>
       <RhText v-else tag="p" class="a-small" path="formNote" :value="p.formNote" ph="Aviso sobre os dados" />
     </div>
   </form>
