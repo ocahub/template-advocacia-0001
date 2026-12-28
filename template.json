@@ -15,6 +15,7 @@
     "Artigos",
     "Contato"
   ],
+  "email": {"layout": "FAIXA", "header": "bg", "page": "soft", "accent": "primary", "ink": "ink", "palettes": {"toga": {"page": "#f3efe8"}, "noite": {"page": "#eef0f4"}, "jade": {"page": "#eef2ef"}}},
   "theme": {
     "palettes": [
       {
